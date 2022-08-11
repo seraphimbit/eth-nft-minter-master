@@ -1,7 +1,7 @@
 import inquirer from "inquirer";
 import fs from "fs";
 
-//import { CSVParser } from "./libs/csv.js";
+import { CSVParser } from "./libs/csv.js";
 
 import { ModuleRunner } from "./libs/module_runner.js";
 ModuleRunner.init();
@@ -61,7 +61,6 @@ const startMenu = () => {
                     });
                 }
                 else if (answers.run_mode == "presaved") {
-                    /*
                     csv.read(item.config).then(async (presaved_tasks) => {
                         for (var i=0;i<presaved_tasks.length;i++) {
                             let keys = Object.keys(presaved_tasks[i]);
@@ -72,7 +71,7 @@ const startMenu = () => {
                             let instance = await ModuleRunner.instantiate(item.path, answers);
                             instance.startQuickTask();
                         }
-                    });*/
+                    });
                     
                 }
                 return item;
