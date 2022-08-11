@@ -1,7 +1,7 @@
 import inquirer from "inquirer";
 import fs from "fs";
 
-import { CSVParser } from "./libs/csv.js";
+//import { CSVParser } from "./libs/csv.js";
 
 import { ModuleRunner } from "./libs/module_runner.js";
 ModuleRunner.init();
