@@ -7,7 +7,6 @@ import chalk from "chalk";
 
 let rawdata = fs.readFileSync("./presave/ethcontract.json");
 
-
 export default class EthContract {
       constructor(data) {
         try {
