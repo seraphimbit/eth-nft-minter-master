@@ -2,10 +2,7 @@ import Web3 from 'web3';
 import ethers from 'ethers';
 import axios from 'axios';
 import HDWalletProvider from "@truffle/hdwallet-provider";
-import fs from 'fs';
 import chalk from "chalk";
-
-let rawdata = fs.readFileSync("./presave/ethcontract.json");
 
 export default class EthContract {
       constructor(data) {

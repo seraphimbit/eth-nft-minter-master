@@ -9,16 +9,8 @@ ModuleRunner.init();
 import { CustomEventEmitter as EventEmitter } from "./libs/events.js";
 EventEmitter.on("task_stopped", () => {startMenu()});
 
-let csv = new CSVParser()/*.then((data) => {
-    console.log("asdasdas");
-}).catch((e) => {
-    console.log("21321321");
-});*/
+let csv = new CSVParser();
 let modules;
-
-/*process.on('SIGINT', () => {
-    ModuleRunner.destroyAll();
-});*/
 
 const init = async () => {
     modules = JSON.parse(fs.readFileSync("./modules.json"));
