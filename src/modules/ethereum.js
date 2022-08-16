@@ -7,13 +7,11 @@ import chalk from "chalk";
 export default class EthContract {
       constructor(data) {
         try {
-            let input = JSON.parse(rawdata); //config file, u can make ur own
-
-            this.CONTRACT_ADDRESS = input.contract_address;
-            this.FUNCTION_NAME = input.function_name;
-            this.PRIVATE_KEY = input.private_key;
-            this.GAS_PRICE = input.gas_price;
-            this.PRICE = input.price;
+            this.CONTRACT_ADDRESS = data.contract_address;
+            this.FUNCTION_NAME = data.function_name;
+            this.PRIVATE_KEY = data.private_key;
+            this.GAS_PRICE = data.gas_price;
+            this.PRICE = data.price;
             this.VALID_DATA = true;
             console.log(chalk.green('Pulling the data...'))
         }

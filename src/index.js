@@ -1,12 +1,10 @@
 import inquirer from "inquirer";
 import fs from "fs";
-
 import { CSVParser } from "./libs/csv.js";
-
 import { ModuleRunner } from "./libs/module_runner.js";
-ModuleRunner.init();
-
 import { CustomEventEmitter as EventEmitter } from "./libs/events.js";
+
+ModuleRunner.init();
 EventEmitter.on("task_stopped", () => {startMenu()});
 
 let csv = new CSVParser();
@@ -48,8 +46,9 @@ const startMenu = () => {
             if (item.name == answers.module) {
                 if (answers.run_mode == "quicktask") {
                     inquirer.prompt(item.task_input).then(async (answers) => {
-                        let instance = await ModuleRunner.instantiate(item.path, answers);
-                        instance.startQuickTask();
+                        console.log(answers);
+                        //let instance = await ModuleRunner.instantiate(item.path, answers);
+                        //instance.startQuickTask();
                     });
                 }
                 else if (answers.run_mode == "presaved") {
@@ -60,8 +59,8 @@ const startMenu = () => {
                             for (var key in item.config_map) {
                                 answers[item.config_map[key]] = presaved_tasks[i][keys[key]];
                             }
-                            let instance = await ModuleRunner.instantiate(item.path, answers);
-                            console.log(instance);
+                            //let instance = await ModuleRunner.instantiate(item.path, answers);
+                            //console.log(instance);
                             //instance.startQuickTask();
                         }
                     });
