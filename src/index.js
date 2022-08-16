@@ -69,7 +69,8 @@ const startMenu = () => {
                                 answers[item.config_map[key]] = presaved_tasks[i][keys[key]];
                             }
                             let instance = await ModuleRunner.instantiate(item.path, answers);
-                            instance.startQuickTask();
+                            console.log(instance);
+                            //instance.startQuickTask();
                         }
                     });
                     
