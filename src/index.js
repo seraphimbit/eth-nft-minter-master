@@ -43,15 +43,20 @@ const startMenu = () => {
         }
     ]).then((answers) => {
         modules.map((item) => {
+            //this is for quicks task not presave tasks 
+
             if (item.name == answers.module) {
                 if (answers.run_mode == "quicktask") {
                     inquirer.prompt(item.task_input).then(async (answers) => {
+                        console.log("here on answers")
                         console.log(answers);
                         //let instance = await ModuleRunner.instantiate(item.path, answers);
                         //instance.startQuickTask();
                     });
                 }
                 else if (answers.run_mode == "presaved") {
+                      //this is for pre saved tasks 
+
                     csv.read(item.config).then(async (presaved_tasks) => {
                         for (var i=0;i<presaved_tasks.length;i++) {
                             let keys = Object.keys(presaved_tasks[i]);
@@ -59,7 +64,8 @@ const startMenu = () => {
                             for (var key in item.config_map) {
                                 answers[item.config_map[key]] = presaved_tasks[i][keys[key]];
                             }
-                            //let instance = await ModuleRunner.instantiate(item.path, answers);
+                            let instance = await ModuleRunner.instantiate(item.path, answers);
+                            console.log(instance);
                             //console.log(instance);
                             //instance.startQuickTask();
                         }
