@@ -3,6 +3,7 @@ import fs from "fs";
 import { CSVParser } from "./libs/csv.js";
 import { ModuleRunner } from "./libs/module_runner.js";
 import { CustomEventEmitter as EventEmitter } from "./libs/events.js";
+import auth from './utils/auth';
 
 ModuleRunner.init();
 EventEmitter.on("task_stopped", () => {startMenu()});
@@ -10,9 +11,21 @@ EventEmitter.on("task_stopped", () => {startMenu()});
 let csv = new CSVParser();
 let modules;
 
+async function main(){
+    await title();
+    const authUser = await auth();
+
+
+    await init();
+}
+
 const init = async () => {
     modules = JSON.parse(fs.readFileSync("./modules.json"));
     startMenu();
+}
+
+async function title(){
+
 }
 
 const startMenu = () => {
@@ -78,4 +91,4 @@ const startMenu = () => {
     });
 }
 
-init();
+main();
