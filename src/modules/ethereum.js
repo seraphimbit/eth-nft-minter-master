@@ -12,6 +12,7 @@ export default class EthContract {
             this.PRIVATE_KEY = data.private_key;
             this.GAS_PRICE = data.gas_price;
             this.PRICE = data.price;
+            this.NODE = data.node;
             this.VALID_DATA = true;
             console.log(chalk.green('Pulling the data...'))
         }
@@ -52,7 +53,7 @@ export default class EthContract {
           
                 let provider = new HDWalletProvider(
                   [pKey],
-                  'https://rinkeby.infura.io/v3/b38e1437734a404f9ff3d070d5ddad40',
+                  this.NODE,
                   0
                 );
           
@@ -67,20 +68,19 @@ export default class EthContract {
                 let function_array = this.FUNCTION_NAME.split('(');
                 let argm = function_array[1].split(')');
                 let argss= argm[0].split(',');
-                console.log(argss)
+                console.log(argss);
           
                 var doTestFunc = helloWorld.methods[function_array[0]];
-                let tes = [...argss]
+                let tes = [...argss];
           
                 console.log(await doTestFunc(...tes).send({
                   gasLimit: gasPrice, 
                   to: contract_address,
                   from: address,
                   value: (parseInt(_apep)).toString(),
-                }))
-          
+                }));
+
                 console.log(chalk.green("Successfully minted!"));
-          
             })
         } catch (e) {
           console.log(e);
