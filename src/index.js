@@ -14,7 +14,6 @@ let modules;
 async function main(){
     await title();
     const authUser = await auth();
-
     await init();
 }
 
