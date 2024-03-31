@@ -1,1 +1,2 @@
 # ETH BOT
+# NOT 100% FINISHED 
