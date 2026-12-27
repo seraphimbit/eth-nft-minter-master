@@ -1,2 +1,1 @@
-# ETH BOT
-# NOT 100% FINISHED 
+# ETH nft minter
